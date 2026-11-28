@@ -1,1 +1,1 @@
-📎 [nataly-tuong.vercel.app/](https://nataly-tuong.vercel.app/)
+📎 [natalytuong.is-a.dev](https://natalytuong.is-a.dev/)

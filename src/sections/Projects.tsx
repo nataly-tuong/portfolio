@@ -1,133 +1,277 @@
-import { useState } from "react";
-import Arrow from "../components/Arrow";
-import Reveal from "../components/Reveal";
-import { projects } from "../data/projects";
-export default function Projects() {
-  const [expanded, setExpanded] = useState<string[]>([]);
+import { useEffect, useRef, useState } from "react";
+import { reef } from "../components/reef";
+import { Swimmer, useWiggle } from "../components/Fish";
+import { ArrowIcon } from "../components/Icons";
+import { projects, type Project } from "../data/projects";
+
+function useAutoScroll(paused: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hover = useRef(false);
+  const touched = useRef(0);
+
+  useEffect(() => {
+    if (paused) return;
+    let hold = Date.now() + 1200;
+    let back = false;
+    const id = window.setInterval(() => {
+      const el = ref.current;
+      const now = Date.now();
+      if (!el || hover.current || now - touched.current < 2500 || now < hold) return;
+      const max = el.scrollHeight - el.clientHeight;
+      if (max < el.clientHeight * 0.3) return;
+      if (back) {
+        el.scrollTo({ top: 0, behavior: "smooth" });
+        back = false;
+        hold = now + 2500;
+        return;
+      }
+      if (el.scrollTop >= max - 1) {
+        back = true;
+        hold = now + 1800;
+        return;
+      }
+      el.scrollTop += 1;
+    }, 40);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  const handlers = {
+    onMouseEnter: () => {
+      hover.current = true;
+    },
+    onMouseLeave: () => {
+      hover.current = false;
+    },
+    onWheel: () => {
+      touched.current = Date.now();
+    },
+    onTouchStart: () => {
+      touched.current = Date.now();
+    },
+  };
+
+  return { ref, handlers };
+}
+
+function PortfolioPreview() {
   return (
-    <section id="Projects" className="section projects">
-      <Reveal className="section-heading">
-        <p className="eyebrow">
-          <span className="accent">01</span> / SELECTED WORK
-        </p>
-        <h2>Ideas into projects.</h2>
-        <p>Things I made</p>
-      </Reveal>
-      <div className="project-grid">
-        {projects.map((project, index) => (
-          <Reveal
-            as="article"
-            className={`project ${project.id === "05" ? "portfolio-project" : ""} ${project.title === "Wurldwurld" ? "wurldwurld-project" : ""}`}
-            delay={index * 90}
-            key={project.id}
-          >
-            <div
-              className={`project-image ${!project.image ? "portfolio-image" : ""}`}
-            >
-              {project.image ? (
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  width="1400"
-                  height="1700"
-                />
-              ) : (
-                <div
-                  className="portfolio-art"
-                  aria-label="Typographic preview of this portfolio"
-                >
-                  <div className="mini-nav">
-                    nataly tuong<span>PORTFOLIO / 2026</span>
-                  </div>
-                  <div className="mini-name">
-                    Nataly
-                    <br />
-                    Tuong<span>.</span>
-                  </div>
-                  <div className="mini-bottom">
-                    <span>THOUGHTFUL INTERFACES.</span>
-                    <span className="accent">↗</span>
-                  </div>
+    <div className="media self-preview" role="img" aria-label="Preview of this portfolio’s design">
+      <img className="layer top" src={reef("water-back.svg")} alt="" />
+      <img className="layer bottom" src={reef("water-mid.svg")} alt="" />
+      <span className="syne preview-name">
+        NATALY
+        <br />
+        TUONG
+      </span>
+      <img className="layer bottom z3" src={reef("reef-mid.svg")} alt="" />
+      <img className="layer bottom z4" src={reef("reef-front.svg")} alt="" />
+      <span className="preview-nav" aria-hidden="true">
+        <span className="on">Home</span>
+        <span>Projects</span>
+        <span>Toolkit</span>
+      </span>
+    </div>
+  );
+}
+
+function Caption({ url }: { url: string }) {
+  return (
+    <figcaption className="mono frame-bar">
+      <span className="dot coral" />
+      <span className="dot saffron" />
+      <span className="dot cyan" />
+      <span className="frame-url">{url}</span>
+    </figcaption>
+  );
+}
+
+function Corners() {
+  return (
+    <>
+      <span className="c tl" />
+      <span className="c tr" />
+      <span className="c bl" />
+      <span className="c br" />
+    </>
+  );
+}
+
+function Links({ project }: { project: Project }) {
+  return (
+    <div className="note-links">
+      {project.live && (
+        <a className="ulink" href={project.live} target="_blank" rel="noopener noreferrer">
+          Visit live site <ArrowIcon />
+        </a>
+      )}
+      {project.github && (
+        <a className="ulink" href={project.github} target="_blank" rel="noopener noreferrer">
+          Source on GitHub <ArrowIcon />
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Specs({ project }: { project: Project }) {
+  return (
+    <dl className="specs">
+      <div>
+        <dt className="mono">Stack</dt>
+        <dd className="strong">{project.stack.join(" · ")}</dd>
+      </div>
+      <div>
+        <dt className="mono">Notes</dt>
+        <dd>{project.detail}</dd>
+      </div>
+      <div>
+        <dt className="mono">Also</dt>
+        <dd>{project.note}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function Shot({ project, paused }: { project: Project; paused: boolean }) {
+  const { ref, handlers } = useAutoScroll(paused);
+  if (!project.image) return <PortfolioPreview />;
+  return (
+    <div className="media shot" ref={ref} {...handlers}>
+      <img src={project.image} alt={project.alt} />
+    </div>
+  );
+}
+
+function NoteCard({ project }: { project: Project }) {
+  const { poke, bodyClass } = useWiggle(700);
+  return (
+    <article className="note">
+      <button type="button" className="nfish-btn" onClick={poke} aria-label="Wiggle the fish">
+        <span className={bodyClass}>
+          <img className="nfish" src={project.fish} alt="" />
+        </span>
+      </button>
+      <div className="note-head">
+        <h3>{project.title}</h3>
+        <p className="mono">{project.category}</p>
+      </div>
+      <p className="note-desc">{project.description}</p>
+      <Specs project={project} />
+      <Links project={project} />
+    </article>
+  );
+}
+
+function Kelp() {
+  return (
+    <svg className="kelp" aria-hidden="true" viewBox="0 0 360 44" preserveAspectRatio="none">
+      <path d="M4 24 C 40 10, 70 36, 108 22 S 172 8, 210 22 S 276 36, 312 22 S 348 14, 356 20" fill="none" stroke="#2F8A5E" strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M14 28 C 52 18, 84 38, 122 27 S 186 14, 224 27 S 288 38, 326 26" fill="none" stroke="#3FA06E" strokeWidth="2.5" strokeLinecap="round" opacity=".85" />
+      <g fill="#3FA06E">
+        <ellipse cx="58" cy="19" rx="11" ry="4" transform="rotate(-28 58 19)" />
+        <ellipse cx="92" cy="30" rx="10" ry="3.6" transform="rotate(24 92 30)" />
+        <ellipse cx="150" cy="13" rx="11" ry="4" transform="rotate(-20 150 13)" />
+        <ellipse cx="190" cy="24" rx="10" ry="3.6" transform="rotate(30 190 24)" />
+        <ellipse cx="252" cy="31" rx="11" ry="4" transform="rotate(18 252 31)" />
+        <ellipse cx="296" cy="17" rx="10" ry="3.6" transform="rotate(-26 296 17)" />
+      </g>
+      <circle cx="120" cy="7" r="2.6" fill="none" stroke="#5CE1E6" strokeOpacity=".55" strokeWidth="1.3" />
+      <circle cx="236" cy="9" r="2" fill="none" stroke="#5CE1E6" strokeOpacity=".45" strokeWidth="1.3" />
+      <circle cx="330" cy="6" r="2.4" fill="none" stroke="#5CE1E6" strokeOpacity=".5" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
+function MobileStack() {
+  return (
+    <div className="mstack">
+      <h2>Projects</h2>
+      {projects.map((p, i) => (
+        <div key={p.title}>
+          {i > 0 && <Kelp />}
+          <section className="mproj" aria-label={p.title}>
+            <figure className="frame">
+              <Corners />
+              <Caption url={p.url} />
+              {p.image ? (
+                <div className="media shot">
+                  <img src={p.image} alt={p.alt} loading="lazy" />
                 </div>
+              ) : (
+                <PortfolioPreview />
               )}
-              <span className="project-number">{project.id}</span>
-            </div>
-            <div className="project-meta">
-              <p className="eyebrow">{project.category}</p>
-              <span>2026</span>
-            </div>
-            <div className="project-title">
-              <h3>{project.title}</h3>
-              <div className="project-links">
-                {project.github && (
-                  <a
-                    className="icon-link"
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} source on GitHub`}
-                    title="GitHub source"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                    >
-                      <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" />
-                    </svg>
-                  </a>
-                )}
-                {project.live && (
-                  <a
-                    className="icon-link"
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.title} live site`}
-                    title="Live site"
-                  >
-                    <Arrow />
-                  </a>
-                )}
+            </figure>
+            <article className="note compact">
+              <div className="note-title-row">
+                <img src={p.fish} alt="" />
+                <div className="note-head">
+                  <h3>{p.title}</h3>
+                  <p className="mono">{p.category}</p>
+                </div>
               </div>
-            </div>
-            <p className="project-description">{project.description}</p>
-            <ul className="tags" aria-label={`${project.title} technologies`}>
-              {project.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+              <p className="note-desc">{p.description}</p>
+              <Specs project={p} />
+              <Links project={p} />
+            </article>
+          </section>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Projects({ paused }: { paused: boolean }) {
+  const [selected, setSelected] = useState(0);
+  const current = projects[selected];
+
+  return (
+    <div className="view work">
+      <section className="tile plistwrap">
+        <h2>Projects</h2>
+        <div className="plist" role="tablist" aria-label="Projects">
+          {projects.map((p, i) => (
             <button
-              className="details-toggle"
-              aria-expanded={expanded.includes(project.id)}
-              aria-controls={`details-${project.id}`}
-              onClick={() =>
-                setExpanded((old) =>
-                  old.includes(project.id)
-                    ? old.filter((id) => id !== project.id)
-                    : [...old, project.id],
-                )
-              }
+              key={p.title}
+              type="button"
+              role="tab"
+              aria-selected={i === selected}
+              className={i === selected ? "ptab on" : "ptab"}
+              onClick={() => setSelected(i)}
             >
-              Project notes{" "}
-              <span aria-hidden="true">
-                {expanded.includes(project.id) ? "−" : "+"}
+              <img src={p.fish} alt="" />
+              <span className="ptab-text">
+                <span className="ptab-title">{p.title}</span>
+                <span className="pcat">{p.category}</span>
               </span>
             </button>
-            <div
-              id={`details-${project.id}`}
-              hidden={!expanded.includes(project.id)}
-              className="project-details"
-            >
-              <p>{project.detail}</p>
-              <p className="workflow-note">{project.note}</p>
-            </div>
-          </Reveal>
-        ))}
+          ))}
+        </div>
+      </section>
+
+      <section className="tile water tank">
+        <img className="layer top" src={reef("water-back.svg")} alt="" />
+        <img className="layer bottom" src={reef("water-mid.svg")} alt="" />
+        <figure className="frame tank-frame">
+          <Corners />
+          <Caption url={current.url} />
+          <Shot key={current.title} project={current} paused={paused} />
+        </figure>
+        <div className="floor">
+          <img className="layer floor-reef" src={reef("reef-front.svg")} alt="" />
+          <Swimmer key={current.title} src={current.fish} width={96} left="10%" duration={22} delay={-4} laneStyle={{ top: 14, zIndex: 2 }} />
+          <div className="plaque hide-sm">
+            <span className="mono">
+              {current.title} · {current.category}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div className="note-col">
+        <NoteCard key={current.title} project={current} />
       </div>
-    </section>
+
+      <MobileStack />
+    </div>
   );
 }

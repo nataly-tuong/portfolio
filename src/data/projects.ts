@@ -1,12 +1,28 @@
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`;
 
-export const projects = [
+export type Project = {
+  title: string;
+  category: string;
+  fish: string;
+  image: string | null;
+  alt: string;
+  url: string;
+  description: string;
+  stack: string[];
+  detail: string;
+  note: string;
+  github: string | null;
+  live: string | null;
+};
+
+export const projects: Project[] = [
   {
-    id: "01",
     title: "Mothball",
-    category: "FULL STACK / COLLABORATION",
+    category: "Full stack / Collaboration",
+    fish: asset("reef/fish-coral.svg"),
     image: asset("mothball.webp"),
     alt: "Mothball shared closet landing page with inventory statuses and collaboration features",
+    url: "mothball-closet.vercel.app",
     description:
       "One closet for multiple people. A shared inventory that keeps everyone in sync on what’s listed, what’s waiting, and what happens next.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL", "Prisma"],
@@ -17,11 +33,12 @@ export const projects = [
     live: "https://mothball-closet.vercel.app/",
   },
   {
-    id: "02",
     title: "Wurldwurld",
-    category: "AGENTIC / AI OS",
+    category: "Agentic / AI OS",
+    fish: asset("reef/fish-saffron.svg"),
     image: asset("wurldwurld.png"),
     alt: "Wurldwurld pixel-art agentic operating system with an RPG world and AI agents",
+    url: "local · agentic os",
     description:
       "I wanted to play with the idea of an agentic OS. But, dashboards felt boring. So I built a living RPG world where the agents actually do things on my computer.",
     stack: ["Claude Code", "Codex", "Groq", "Gemini", "OpenRouter", "Ollama", "MCP", "Agentic"],
@@ -32,11 +49,12 @@ export const projects = [
     live: null,
   },
   {
-    id: "03",
     title: "KokoSpeak",
-    category: "LOCAL AI / AUDIO",
+    category: "Local AI / Audio",
+    fish: asset("reef/fish-lilac.svg"),
     image: asset("kokospeak.webp"),
     alt: "KokoSpeak studio with script editor, voice blending controls, and audio export",
+    url: "localhost · kokospeak",
     description:
       "A space for every voice. Write scripts, blend voices, shape their delivery, and export audio and subtitles. All on your own computer!",
     stack: ["React", "Python", "Kokoro", "TypeScript", "FastAPI"],
@@ -47,11 +65,12 @@ export const projects = [
     live: null,
   },
   {
-    id: "04",
     title: "Stemcraft",
-    category: "WEB / GENERATIVE AI",
+    category: "Web / Generative AI",
+    fish: asset("reef/fish-striped.svg"),
     image: asset("stemcraft.webp"),
     alt: "Stemcraft bouquet planner showing a flower inventory and AI arrangement panel",
+    url: "stemcraft-psi.vercel.app",
     description:
       "Start with the flowers you have. Get a full bouquet arrangement with a considered palette, balanced proportions, and the meaning behind every stem.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Groq", "Vercel"],
@@ -62,11 +81,12 @@ export const projects = [
     live: "https://stemcraft-psi.vercel.app/",
   },
   {
-    id: "05",
     title: "This Portfolio",
-    category: "WEB / INTERACTION",
-    image: asset("portfolio.png"),
-    alt: "",
+    category: "Web / Interaction",
+    fish: asset("reef/fish-teal.svg"),
+    image: null,
+    alt: "Preview of this portfolio’s design",
+    url: "natalytuong.is-a.dev",
     description: "Portfolio site",
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     detail: "This portfolio. Cool like a gallery. Has projects.",
