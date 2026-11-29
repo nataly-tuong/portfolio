@@ -127,6 +127,12 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
 .bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#EDE6D6}
 .bubble.below{bottom:auto;top:100%;margin:8px 0 0}
 .bubble.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#EDE6D6}
+.bubble.right,.bubble.left{bottom:auto;top:50%;margin:0;animation-name:popSide}
+.bubble.right{left:100%;margin-left:12px}
+.bubble.left{left:auto;right:100%;margin-right:12px}
+.bubble.right::after,.bubble.left::after{top:50%;margin:-6px 0 0}
+.bubble.right::after{left:auto;right:100%;border-top-color:transparent;border-right-color:#EDE6D6}
+.bubble.left::after{left:100%;border-top-color:transparent;border-left-color:#EDE6D6}
 .paused .swimmer,.paused .swimmer img,.paused .bob{animation-play-state:paused}
 
 @keyframes swimR{from{left:-220px}to{left:100%}}
@@ -135,6 +141,7 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
 @keyframes wiggleL{0%,100%{transform:scaleX(-1) translateY(0) rotate(0)}50%{transform:scaleX(-1) translateY(-6px) rotate(-2deg)}}
 @keyframes pokeA{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 @keyframes pokeB{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes popSide{from{opacity:0;transform:translateY(-50%) scale(.8)}to{opacity:1;transform:translateY(-50%)}}
 @keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(6px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes rise{from{opacity:0}to{opacity:1}}
@@ -232,6 +239,7 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
 .shead{position:relative;flex:1.1;min-height:140px;padding:30px 36px}
 .shead h1{position:relative;font-size:clamp(56px,7vw,108px);line-height:.95;font-weight:800;letter-spacing:-.045em}
 .toolkit-lane{left:42%;top:calc(30% - 48px);height:118px;overflow:hidden}
+.toolkit-lane .swimmer{top:48px}
 .coral{position:absolute;z-index:0}
 .coral-a{right:6%;bottom:-26px;height:120px}
 .coral-b{right:12%;bottom:-14px;height:90px}
@@ -303,7 +311,9 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
  .work{display:block}
  .work>.tile,.work>.note-col{display:none}
  .mstack{display:flex;flex-direction:column;padding:0 2px}
- .shead{padding:22px 20px;min-height:120px}
+ .shead{padding:22px 20px;min-height:170px}
+ .toolkit-lane{left:0;top:auto;bottom:62px;height:0;overflow:visible}
+ .toolkit-lane .swimmer{top:0}
  .shead h1{font-size:52px}
  .srow{flex-direction:column;align-items:flex-start;gap:12px;padding:6px 20px 22px}
  .stitle{width:auto;font-size:22px;font-weight:500}

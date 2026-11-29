@@ -17,7 +17,6 @@ export default function Toolkit() {
           facingLeft
           className="toolkit-lane"
           laneStyle={{ zIndex: 4 }}
-          swimmerStyle={{ top: 48 }}
         />
         <img className="coral coral-a hide-sm" src={reef("coral-a.svg")} alt="" />
         <img className="coral coral-b hide-sm" src={reef("coral-b.svg")} alt="" />
