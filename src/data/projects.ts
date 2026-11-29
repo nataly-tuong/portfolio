@@ -59,8 +59,10 @@ export const projects: Project[] = [
     title: "KokoSpeak",
     category: "Local AI / Audio",
     fish: asset("reef/fish-lilac.svg"),
-    image: asset("kokospeak.webp"),
-    alt: "KokoSpeak studio with script editor, voice blending controls, and audio export",
+    image: null,
+    video: asset("kokospeak-demo.webm"),
+    poster: asset("kokospeak-demo.webp"),
+    alt: "Demo video of the KokoSpeak studio with script editor, voice blending controls, and audio export",
     url: "localhost · kokospeak",
     description:
       "A space for every voice. Write scripts, blend voices, shape their delivery, and export audio and subtitles. All on your own computer!",
