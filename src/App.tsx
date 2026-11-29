@@ -73,7 +73,15 @@ export default function App() {
   };
 
   return (
-    <div className={`v4 v4root${light ? " light" : ""}${paused ? " paused" : ""}`}>
+    <div
+      className={`v4 v4root${light ? " light" : ""}${paused ? " paused" : ""}`}
+      onDragStart={(e) => {
+        if (e.target instanceof Element && e.target.closest("img, svg")) e.preventDefault();
+      }}
+      onContextMenu={(e) => {
+        if (e.target instanceof Element && e.target.closest("img, svg")) e.preventDefault();
+      }}
+    >
       <Header view={view} go={go} paused={paused} toggleMotion={toggleMotion} light={light} toggleTheme={toggleTheme} />
       <main className="stage">
         {view === "home" && <Home go={go} />}
