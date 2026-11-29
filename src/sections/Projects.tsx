@@ -55,17 +55,30 @@ function useAutoScroll(paused: boolean) {
 
 function Clip({ project, paused }: { project: Project; paused: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [seen, setSeen] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (paused) v.pause();
+    const io = new IntersectionObserver(([e]) => {
+      setVisible(e.isIntersecting);
+      if (e.isIntersecting) setSeen(true);
+    }, { rootMargin: "200px 0px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !seen) return;
+    if (paused || !visible) v.pause();
     else v.play().catch(() => {});
-  }, [paused]);
+  }, [paused, visible, seen]);
 
   return (
     <div className="media clip">
-      <video ref={ref} src={project.video} poster={project.poster} muted loop playsInline autoPlay={!paused} preload="metadata" aria-label={project.alt} />
+      <video ref={ref} src={seen ? project.video : undefined} poster={project.poster} muted loop playsInline preload="none" aria-label={project.alt} />
     </div>
   );
 }
