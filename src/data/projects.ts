@@ -41,8 +41,10 @@ export const projects: Project[] = [
     title: "Wurldwurld",
     category: "Agentic / AI OS",
     fish: asset("reef/fish-saffron.svg"),
-    image: asset("wurldwurld.webp"),
-    alt: "Wurldwurld pixel-art agentic operating system with an RPG world and AI agents",
+    image: null,
+    video: asset("wurldwurld-demo.webm"),
+    poster: asset("wurldwurld-demo.webp"),
+    alt: "Demo video of Wurldwurld, a pixel-art agentic operating system with an RPG world and AI agents",
     url: "local · agentic os",
     description:
       "I wanted to play with the idea of an agentic OS. But, dashboards felt boring. So I built a living RPG world where the agents actually do things on my computer.",
