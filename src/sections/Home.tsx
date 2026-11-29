@@ -57,7 +57,7 @@ export default function Home({ go }: { go: (view: View) => void }) {
       <section className="tile water hero" aria-label="Intro">
         <img className="layer top" src={reef("water-back.svg")} alt="" />
         <img className="layer bottom" src={reef("water-mid.svg")} alt="" />
-        <h1 className="syne hero-name">
+        <h1 className="syne hero-name" tabIndex={-1}>
           NATALY
           <br />
           TUONG
@@ -123,14 +123,17 @@ export default function Home({ go }: { go: (view: View) => void }) {
               <span className="clock-time">{time}</span>
               <span className="mono">Los Angeles · Pacific</span>
             </div>
+            <p className="building">
+              currently building <b>tripsatchel</b>, a React Native app
+            </p>
             <div className="rounds">
               <a className="round" href={`mailto:${EMAIL}`} aria-label="Email Nataly">
                 <MailIcon />
               </a>
-              <a className="round" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="Nataly on GitHub">
+              <a className="round" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="Nataly on GitHub (opens in new tab)">
                 <CodeIcon />
               </a>
-              <a className="round" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="Nataly on LinkedIn">
+              <a className="round" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="Nataly on LinkedIn (opens in new tab)">
                 <LinkedInIcon />
               </a>
             </div>

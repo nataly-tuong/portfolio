@@ -7,7 +7,7 @@ export default function Toolkit() {
     <div className="view tile water toolkit">
       <div className="shead">
         <img className="layer top" src={reef("water-back.svg")} alt="" />
-        <h2>Toolkit</h2>
+        <h1 tabIndex={-1}>Toolkit</h1>
         <Swimmer
           src={reef("fish-teal.svg")}
           width={80}
@@ -26,7 +26,7 @@ export default function Toolkit() {
         <div className="stratum" key={s.title}>
           <img className="strata wave" src={s.wave} alt="" />
           <div className="strata srow" style={{ background: s.color }}>
-            <h3 className="stitle">{s.title}</h3>
+            <h2 className="stitle">{s.title}</h2>
             <ul>
               {s.items.map((it) => (
                 <li className="pebble" key={it}>

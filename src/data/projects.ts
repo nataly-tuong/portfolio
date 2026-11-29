@@ -13,6 +13,7 @@ export type Project = {
   note: string;
   github: string | null;
   live: string | null;
+  building?: boolean;
 };
 
 export const projects: Project[] = [
@@ -36,7 +37,7 @@ export const projects: Project[] = [
     title: "Wurldwurld",
     category: "Agentic / AI OS",
     fish: asset("reef/fish-saffron.svg"),
-    image: asset("wurldwurld.png"),
+    image: asset("wurldwurld.webp"),
     alt: "Wurldwurld pixel-art agentic operating system with an RPG world and AI agents",
     url: "local · agentic os",
     description:
@@ -88,10 +89,26 @@ export const projects: Project[] = [
     alt: "Preview of this portfolio’s design",
     url: "natalytuong.is-a.dev",
     description: "Portfolio site",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    stack: ["React", "TypeScript", "Vite"],
     detail: "This portfolio. Cool like a gallery. Has projects.",
     note: "You’re here",
     github: "https://github.com/nataly-tuong/portfolio",
     live: "https://natalytuong.is-a.dev/",
+  },
+  {
+    title: "Tripsatchel",
+    category: "Mobile / In progress",
+    fish: asset("reef/fish-sketch.svg"),
+    image: null,
+    alt: "Tripsatchel is still being built",
+    url: "react native · in progress",
+    description: "A mobile trip planner for saving places, organizing trips, and keeping travel plans in one spot.",
+    stack: ["React Native", "Expo", "TypeScript", "NativeWind", "Zustand", "Clerk", "Drizzle ORM", "Neon"],
+    detail:
+      "A React Native app built with Expo and NativeWind, using Zustand for state, Clerk for sign-in, and Drizzle ORM on a Neon Postgres database.",
+    note: "Currently building · check back soon",
+    github: null,
+    live: null,
+    building: true,
   },
 ];

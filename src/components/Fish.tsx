@@ -48,7 +48,7 @@ export function Swimmer({ src, width, left, duration, delay, facingLeft, bubbleB
           <img src={src} alt="" style={{ width }} />
         </span>
         {say && (
-          <span className={bubbleBelow ? "bubble below" : "bubble"} role="status">
+          <span className={bubbleBelow ? "bubble below" : "bubble"} aria-hidden="true">
             {say}
           </span>
         )}

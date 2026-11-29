@@ -12,6 +12,7 @@ export default function Contact() {
       <Swimmer src={reef("fish-striped.svg")} width={100} left="70%" duration={32} delay={-8} facingLeft bubbleBelow laneStyle={{ top: "4%", zIndex: 1 }} />
       <Swimmer src={reef("fish-coral.svg")} width={100} left="12%" duration={36} delay={-20} laneStyle={{ bottom: "13%", zIndex: 1 }} />
       <div className="frame contact-frame">
+        <h1 className="sr-only" tabIndex={-1}>Contact</h1>
         <span className="c tl" />
         <span className="c tr" />
         <span className="c bl" />
@@ -45,9 +46,11 @@ export default function Contact() {
         <div className="contact-links">
           <a className="ulink" href={GITHUB} target="_blank" rel="noopener noreferrer">
             GitHub <ArrowIcon />
+            <span className="sr-only">(opens in new tab)</span>
           </a>
           <a className="ulink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             LinkedIn <ArrowIcon />
+            <span className="sr-only">(opens in new tab)</span>
           </a>
         </div>
       </div>
