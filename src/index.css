@@ -115,10 +115,10 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
 .fishbody{display:block}
 .fishbody.poke{animation:pokeA .6s ease}
 .fishbody.poke2{animation:pokeB .6s ease}
-.bubble{position:absolute;bottom:100%;left:50%;margin-bottom:8px;white-space:nowrap;padding:7px 12px;border-radius:14px;background:#EDE6D6;color:#0A1A20;font:700 14px/1 Manrope,sans-serif;box-shadow:0 6px 14px rgba(2,8,11,.35);animation:pop .25s ease both;pointer-events:none}
+.bubble{position:absolute;height:auto;line-height:1;bottom:100%;left:50%;margin-bottom:8px;white-space:nowrap;padding:7px 12px;border-radius:14px;background:#EDE6D6;color:#0A1A20;font:700 14px/1 Manrope,sans-serif;box-shadow:0 6px 14px rgba(2,8,11,.35);animation:pop .25s ease both;pointer-events:none}
 .bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#EDE6D6}
-.bubble.side{bottom:auto;top:0;left:100%;margin:0 0 0 8px;animation-name:popS}
-.bubble.side::after{top:50%;left:auto;right:100%;margin:-6px 0 0;border-top-color:transparent;border-right-color:#EDE6D6}
+.bubble.below{bottom:auto;top:100%;margin:8px 0 0}
+.bubble.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#EDE6D6}
 .paused .swimmer,.paused .swimmer img,.paused .bob{animation-play-state:paused}
 
 @keyframes swimR{from{left:-220px}to{left:100%}}
@@ -128,7 +128,6 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
 @keyframes pokeA{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 @keyframes pokeB{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 @keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(6px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
-@keyframes popS{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 .bob{animation:bob 6s ease-in-out infinite}

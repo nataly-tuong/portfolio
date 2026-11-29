@@ -27,13 +27,13 @@ type SwimmerProps = {
   duration: number;
   delay: number;
   facingLeft?: boolean;
-  bubbleSide?: boolean;
+  bubbleBelow?: boolean;
   laneStyle: CSSProperties;
   swimmerStyle?: CSSProperties;
   className?: string;
 };
 
-export function Swimmer({ src, width, left, duration, delay, facingLeft, bubbleSide, laneStyle, swimmerStyle, className }: SwimmerProps) {
+export function Swimmer({ src, width, left, duration, delay, facingLeft, bubbleBelow, laneStyle, swimmerStyle, className }: SwimmerProps) {
   const { poke, bodyClass, say } = useWiggle();
   return (
     <div className={`lane ${className ?? ""}`} style={laneStyle}>
@@ -48,7 +48,7 @@ export function Swimmer({ src, width, left, duration, delay, facingLeft, bubbleS
           <img src={src} alt="" style={{ width }} />
         </span>
         {say && (
-          <span className={bubbleSide ? "bubble side" : "bubble"} role="status">
+          <span className={bubbleBelow ? "bubble below" : "bubble"} role="status">
             {say}
           </span>
         )}

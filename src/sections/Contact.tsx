@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <div className="view tile water contact">
       <img className="layer" src={reef("contact-water.svg")} alt="" />
-      <Swimmer src={reef("fish-striped.svg")} width={100} left="70%" duration={32} delay={-8} facingLeft bubbleSide laneStyle={{ top: "4%", zIndex: 1 }} />
+      <Swimmer src={reef("fish-striped.svg")} width={100} left="70%" duration={32} delay={-8} facingLeft bubbleBelow laneStyle={{ top: "4%", zIndex: 1 }} />
       <Swimmer src={reef("fish-coral.svg")} width={100} left="12%" duration={36} delay={-20} laneStyle={{ bottom: "13%", zIndex: 1 }} />
       <div className="frame contact-frame">
         <span className="c tl" />
