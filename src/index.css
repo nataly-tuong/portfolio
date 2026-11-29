@@ -146,7 +146,7 @@ button.swimmer:focus-visible{outline:2px solid #5CE1E6;outline-offset:4px;border
 .v4root{height:100vh;height:100dvh;min-height:700px;display:flex;flex-direction:column}
 .stage{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);padding:0 20px 16px}
 .view{animation:rise .25s ease both;min-height:0}
-.site-footer{display:flex;justify-content:space-between;gap:12px;padding:0 28px 14px;font-size:10px;color:var(--muted)}
+.site-footer{display:flex;justify-content:flex-end;gap:12px;padding:0 28px 14px;font-size:10px;color:var(--muted)}
 
 .home{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:16px}
 .hero-name{position:absolute;left:0;right:0;top:22%;z-index:2;text-align:center;font-size:clamp(64px,8.6vw,140px);line-height:.84;font-weight:800;letter-spacing:-.04em;color:#EDE6D6;text-shadow:0 10px 24px rgba(2,8,11,.45)}

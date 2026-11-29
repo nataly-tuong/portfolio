@@ -143,7 +143,6 @@ export default function App() {
         ))}
       </div>
       <footer className="mono site-footer">
-        <span>Made in Los Angeles</span>
         <span>© {new Date().getFullYear()} Nataly Tuong</span>
       </footer>
     </div>
