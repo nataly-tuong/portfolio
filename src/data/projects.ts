@@ -23,8 +23,10 @@ export const projects: Project[] = [
     title: "Mothball",
     category: "Full stack / Collaboration",
     fish: asset("reef/fish-coral.svg"),
-    image: asset("mothball.webp"),
-    alt: "Mothball shared closet landing page with inventory statuses and collaboration features",
+    image: null,
+    video: asset("mothball-demo.webm"),
+    poster: asset("mothball-demo.webp"),
+    alt: "Demo video of Mothball, a shared closet app with inventory statuses and collaboration features",
     url: "mothball-closet.vercel.app",
     description:
       "One closet for multiple people. A shared inventory that keeps everyone in sync on what’s listed, what’s waiting, and what happens next.",

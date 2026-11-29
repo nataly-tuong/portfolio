@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { EMAIL, GITHUB, LINKEDIN, reef } from "../components/reef";
 import { Swimmer } from "../components/Fish";
-import { ArrowIcon, CodeIcon, LinkedInIcon, MailIcon } from "../components/Icons";
+import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon } from "../components/Icons";
 import { skillCount } from "../data/skills";
 import type { View } from "../App";
 
@@ -131,7 +131,7 @@ export default function Home({ go }: { go: (view: View) => void }) {
                 <MailIcon />
               </a>
               <a className="round" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="Nataly on GitHub (opens in new tab)">
-                <CodeIcon />
+                <GitHubIcon />
               </a>
               <a className="round" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="Nataly on LinkedIn (opens in new tab)">
                 <LinkedInIcon />
