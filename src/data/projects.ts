@@ -5,6 +5,8 @@ export type Project = {
   category: string;
   fish: string;
   image: string | null;
+  video?: string;
+  poster?: string;
   alt: string;
   url: string;
   description: string;
@@ -86,7 +88,9 @@ export const projects: Project[] = [
     category: "Web / Interaction",
     fish: asset("reef/fish-teal.svg"),
     image: null,
-    alt: "Preview of this portfolio’s design",
+    video: asset("portfolio-launch.webm"),
+    poster: asset("portfolio-launch.webp"),
+    alt: "Walkthrough video of this portfolio’s reef, projects, toolkit, and contact views",
     url: "natalytuong.is-a.dev",
     description: "Portfolio site",
     stack: ["React", "TypeScript", "Vite"],

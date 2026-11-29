@@ -53,23 +53,19 @@ function useAutoScroll(paused: boolean) {
   return { ref, handlers };
 }
 
-function PortfolioPreview() {
+function Clip({ project, paused }: { project: Project; paused: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (paused) v.pause();
+    else v.play().catch(() => {});
+  }, [paused]);
+
   return (
-    <div className="media self-preview" role="img" aria-label="Preview of this portfolio’s design">
-      <img className="layer top" src={reef("water-back.svg")} alt="" />
-      <img className="layer bottom" src={reef("water-mid.svg")} alt="" />
-      <span className="syne preview-name">
-        NATALY
-        <br />
-        TUONG
-      </span>
-      <img className="layer bottom z3" src={reef("reef-mid.svg")} alt="" />
-      <img className="layer bottom z4" src={reef("reef-front.svg")} alt="" />
-      <span className="preview-nav" aria-hidden="true">
-        <span className="on">Home</span>
-        <span>Projects</span>
-        <span>Toolkit</span>
-      </span>
+    <div className="media clip">
+      <video ref={ref} src={project.video} poster={project.poster} muted loop playsInline autoPlay={!paused} preload="metadata" aria-label={project.alt} />
     </div>
   );
 }
@@ -83,8 +79,9 @@ function InProgress({ project }: { project: Project }) {
   );
 }
 
-function Preview({ project }: { project: Project }) {
-  return project.building ? <InProgress project={project} /> : <PortfolioPreview />;
+function Preview({ project, paused }: { project: Project; paused: boolean }) {
+  if (project.video) return <Clip project={project} paused={paused} />;
+  return <InProgress project={project} />;
 }
 
 function Caption({ url }: { url: string }) {
@@ -149,7 +146,7 @@ function Specs({ project }: { project: Project }) {
 
 function Shot({ project, paused }: { project: Project; paused: boolean }) {
   const { ref, handlers } = useAutoScroll(paused);
-  if (!project.image) return <Preview project={project} />;
+  if (!project.image) return <Preview project={project} paused={paused} />;
   return (
     <div className="media shot" ref={ref} tabIndex={0} role="region" aria-label={`${project.title} screenshot, scrollable`} {...handlers} onFocus={handlers.onMouseEnter} onBlur={handlers.onMouseLeave}>
       <img src={project.image} alt={project.alt} />
@@ -197,7 +194,7 @@ function Kelp() {
   );
 }
 
-function MobileStack() {
+function MobileStack({ paused }: { paused: boolean }) {
   return (
     <div className="mstack">
       <h1 tabIndex={-1}>Projects</h1>
@@ -213,7 +210,7 @@ function MobileStack() {
                   <img src={p.image} alt={p.alt} loading="lazy" />
                 </div>
               ) : (
-                <Preview project={p} />
+                <Preview project={p} paused={paused} />
               )}
             </figure>
             <article className="note compact">
@@ -285,7 +282,7 @@ export default function Projects({ paused }: { paused: boolean }) {
         <NoteCard key={current.title} project={current} />
       </div>
 
-      <MobileStack />
+      <MobileStack paused={paused} />
     </div>
   );
 }
