@@ -48,8 +48,8 @@ export const projects: Project[] = [
     description: "Offline studio for Kokoro TTS and open voice models, with multi-voice support, pitch and speed control, and multi-format export.",
     stack: ["React", "Python", "Kokoro", "TypeScript", "FastAPI"],
     detail:
-      "A React interface backed by Python and the open-source Kokoro model. Revamped from the original application through architecture, installation, and deployment with Codex Sol.",
-    note: "Development workflow · Codex Sol",
+      "A React interface backed by Python and the open-source Kokoro model. Revamped from the original application through architecture, installation, and deployment.",
+    note: "Development workflow",
     github: "https://github.com/nataly-tuong/kokospeak",
     live: null,
   },
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Groq", "Vercel"],
     detail:
       "Add flowers to your list and request an arrangement. An AI model turns your selection into a complete arrangement suggestion, including palette, proportion, and flower meanings.",
-    note: "Development workflow · Claude API",
+    note: "Development workflow",
     github: "https://github.com/nataly-tuong/stemcraft",
     live: "https://stemcraft-psi.vercel.app/",
   },
