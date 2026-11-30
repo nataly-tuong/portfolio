@@ -7,6 +7,7 @@ export type Project = {
   image: string | null;
   video?: string;
   poster?: string;
+  ratio?: string;
   alt: string;
   url: string;
   description: string;
@@ -26,6 +27,7 @@ export const projects: Project[] = [
     image: null,
     video: asset("mothball-demo.webm"),
     poster: asset("mothball-demo.webp"),
+    ratio: "16 / 9",
     alt: "Demo video of Mothball, a shared closet app with inventory statuses and collaboration features",
     url: "mothball-closet.vercel.app",
     description: "Full-stack shared-closet inventory app for staging resale listings.",
@@ -75,6 +77,7 @@ export const projects: Project[] = [
     image: null,
     video: asset("wurldwurld-demo.webm"),
     poster: asset("wurldwurld-demo.webp"),
+    ratio: "16 / 9",
     alt: "Demo video of Wurldwurld, a pixel-art agentic operating system with an RPG world and AI agents",
     url: "local · agentic os",
     description:
@@ -109,6 +112,7 @@ export const projects: Project[] = [
     image: null,
     video: asset("portfolio-launch.webm"),
     poster: asset("portfolio-launch.webp"),
+    ratio: "16 / 9",
     alt: "Walkthrough video of this portfolio’s reef, projects, toolkit, and contact views",
     url: "natalytuong.is-a.dev",
     description: "Personal portfolio site. Doodads and thingymajigs.",

@@ -77,7 +77,7 @@ function Clip({ project, paused }: { project: Project; paused: boolean }) {
   }, [paused, visible, seen]);
 
   return (
-    <div className="media clip">
+    <div className="media clip" style={project.ratio ? { aspectRatio: project.ratio } : undefined}>
       <video ref={ref} src={seen ? project.video : undefined} poster={project.poster} muted loop playsInline preload="none" aria-label={project.alt} />
     </div>
   );
