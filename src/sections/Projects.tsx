@@ -149,10 +149,12 @@ function Specs({ project }: { project: Project }) {
         <dt className="mono">Notes</dt>
         <dd>{project.detail}</dd>
       </div>
-      <div>
-        <dt className="mono">Also</dt>
-        <dd>{project.note}</dd>
-      </div>
+      {project.note && (
+        <div>
+          <dt className="mono">Also</dt>
+          <dd>{project.note}</dd>
+        </div>
+      )}
     </dl>
   );
 }
