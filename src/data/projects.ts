@@ -28,8 +28,7 @@ export const projects: Project[] = [
     poster: asset("mothball-demo.webp"),
     alt: "Demo video of Mothball, a shared closet app with inventory statuses and collaboration features",
     url: "mothball-closet.vercel.app",
-    description:
-      "One closet for multiple people. A shared inventory that keeps everyone in sync on what’s listed, what’s waiting, and what happens next.",
+    description: "Full-stack shared-closet inventory app for staging resale listings.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL", "Prisma"],
     detail:
       "A Vite frontend and Express API, with PostgreSQL and Prisma for data, Cloudinary for images, JWT authentication with Google OAuth, and Docker for local development.",
@@ -46,8 +45,7 @@ export const projects: Project[] = [
     poster: asset("kokospeak-demo.webp"),
     alt: "Demo video of the KokoSpeak studio with script editor, voice blending controls, and audio export",
     url: "localhost · kokospeak",
-    description:
-      "A space for every voice. Write scripts, blend voices, shape their delivery, and export audio and subtitles. All on your own computer!",
+    description: "Offline studio for Kokoro TTS and open voice models, with multi-voice support, pitch and speed control, and multi-format export.",
     stack: ["React", "Python", "Kokoro", "TypeScript", "FastAPI"],
     detail:
       "A React interface backed by Python and the open-source Kokoro model. Revamped from the original application through architecture, installation, and deployment with Codex Sol.",
@@ -64,8 +62,7 @@ export const projects: Project[] = [
     poster: asset("stemcraft-demo.webp"),
     alt: "Demo video of the Stemcraft bouquet planner building an arrangement from a flower list",
     url: "stemcraft-psi.vercel.app",
-    description:
-      "Start with the flowers you have. Get a full bouquet arrangement with a considered palette, balanced proportions, and the meaning behind every stem.",
+    description: "AI bouquet planner that critiques your flower arrangement for color, texture and meaning.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Groq", "Vercel"],
     detail:
       "Add flowers to your list and request an arrangement. An AI model turns your selection into a complete arrangement suggestion, including palette, proportion, and flower meanings.",
@@ -116,7 +113,7 @@ export const projects: Project[] = [
     poster: asset("portfolio-launch.webp"),
     alt: "Walkthrough video of this portfolio’s reef, projects, toolkit, and contact views",
     url: "natalytuong.is-a.dev",
-    description: "Portfolio site",
+    description: "Personal portfolio site. Doodads and thingymajigs.",
     stack: ["React", "TypeScript", "Vite"],
     detail: "This portfolio. Cool like a gallery. Has projects.",
     note: "You’re here",
